@@ -6,6 +6,7 @@ import { Store, useStore } from './store'
 import { library } from './library'
 import { MAX_PIXELS, importImage } from './assets'
 import { play as playSound, type Cue } from '../sound/board'
+import { setTypeOut, setVideoSoundOn, soundProfile, typeOutOn, videoSoundOn } from '../sound/profile'
 import { t } from '../i18n'
 import {
   addPerson, applyTitle, assistantPartner, assistantSpeaker, assistantTurns, blankProject, callLabel, critterIndex,
@@ -51,6 +52,8 @@ export interface Playing {
   from: number
   /** Type my own messages into the composer. */
   typing: boolean
+  /** The video has sound (remembered per scene, see sound/profile.ts). */
+  sound: boolean
   paused?: number
 }
 
@@ -471,17 +474,21 @@ export class Studio {
     }
   }
 
+  /** A new entry sounds the way it will in the video (and stays quiet where the video is). */
   cue(e: Entry) {
+    const p = this.project
+    if (e.kind === 'pat' && e.target) this.shake(e.target)
+    if (!videoSoundOn(p.template)) return
+    const profile = soundProfile(p.template)
     switch (e.kind) {
-      case 'recall': this.sound('delete'); break
-      case 'pat': this.sound('pat'); if (e.target) this.shake(e.target); break
-      case 'time': case 'system': this.sound('drop'); break
+      case 'pat': this.sound('pat'); break
       case 'screenshot': this.sound('shutter'); break
       case 'notification': this.sound('notify'); break
+      case 'recall': case 'time': case 'system': break
       default: {
-        const p = this.project
-        const mine = !isChat(projectRules(p)) || e.personID === p.selfID
-        this.sound(mine ? 'send' : 'receive')
+        if (!isChat(projectRules(p))) this.sound(e.isReply ? 'reply' : 'comment')
+        else if (e.personID === p.selfID) { if (profile.send || !profile.defaultOn) this.sound('send') }
+        else if (profile.receive || !profile.defaultOn) this.sound('receive')
       }
     }
   }
@@ -1300,11 +1307,15 @@ export class Studio {
 
   play(from = 0) {
     this.endEditing()
-    this.set({ playing: { origin: performance.now() - from * 1000, from, typing: this.s.playing?.typing ?? true }, floating: undefined, selection: undefined, pageSelected: false })
+    this.set({
+      playing: { origin: performance.now() - from * 1000, from, typing: typeOutOn(), sound: videoSoundOn(this.project.template) },
+      floating: undefined, selection: undefined, pageSelected: false,
+    })
   }
 
   stop() { this.set({ playing: undefined }) }
-  setTyping(on: boolean) { const pl = this.s.playing; if (pl) this.set({ playing: { ...pl, typing: on } }) }
+  setTyping(on: boolean) { setTypeOut(on); const pl = this.s.playing; if (pl) this.set({ playing: { ...pl, typing: on } }) }
+  setVideoSound(on: boolean) { setVideoSoundOn(this.project.template, on); const pl = this.s.playing; if (pl) this.set({ playing: { ...pl, sound: on } }) }
 }
 
 // MARK: helpers

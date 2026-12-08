@@ -27,6 +27,10 @@ then `npx wrangler deploy`.
 - **Cards** (comment scenes): each comment with its replies as its own picture.
 - **Stickers** (Douyin, TikTok): "Reply to …'s comment" cards on a transparent background.
 - **Video**: the conversation plays out — typing, sounds, notifications — as an MP4 (1080 × 2338, 30 fps).
+  Pacing follows the text: short replies and quick bursts arrive with no "typing…", longer ones type for longer,
+  and every message stays up long enough to read. Sound follows each app inside an open chat (iMessage, WhatsApp,
+  Telegram: send and receive; WeChat: incoming only; Discord, AI chats, comments: silent) and has its own switch in the
+  player. Off means the MP4 has no audio track.
 - **.mimic files**: the project itself, to keep or to move to another browser.
 
 Video export uses WebCodecs. Chrome and Edge on macOS and Windows, and Safari 17+, write MP4 with sound.

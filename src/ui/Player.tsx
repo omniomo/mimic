@@ -1,5 +1,6 @@
 // Plays the conversation at the exported video's pace, with the same typing and sounds. Export the video from here.
 // No speed control: speeding the whole clip up is one click in any editing app.
+// The two switches are the video's: type out my messages, and sound. The export follows them.
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Phone, PHONE_H, PHONE_W } from '../scene/Phone'
@@ -16,7 +17,8 @@ export function Player({ studio }: { studio: Studio }) {
   const p = studio.project
   const playing = useStudio(s => s.playing, undefined)!
   const typing = playing?.typing ?? true
-  const timeline = useMemo(() => new Timeline(p, typing), [p, typing])
+  const sound = playing?.sound ?? true
+  const timeline = useMemo(() => new Timeline(p, typing, sound), [p, typing, sound])
   const [now, setNow] = useState(playing?.from ?? 0)
   const [scale, setScale] = useState(1)
   const origin = useRef(performance.now() - (playing?.from ?? 0) * 1000)
@@ -27,7 +29,8 @@ export function Player({ studio }: { studio: Studio }) {
     void loadSounds().then(() => {
       for (const cue of timeline.cues) {
         if (cue.time + 0.001 < at) continue
-        play(cue.sound, { delay: cue.time - at, seconds: cue.seconds })
+        // The player's own switch decides, not the editing sounds setting.
+        play(cue.sound, { delay: cue.time - at, seconds: cue.seconds, gain: cue.gain, rate: cue.rate, force: true })
       }
     })
   }
@@ -87,8 +90,9 @@ export function Player({ studio }: { studio: Studio }) {
           </GlyphButton>
           <GlyphButton icon="rotateCcw" title={t('Replay')} size={40} glyph={16} onClick={() => seek(0)} />
           <Cell icon="keyboard" title={t('Type out my messages')} on={typing} size={36} glyph={17} onClick={() => studio.setTyping(!typing)} />
+          <Cell icon={sound ? 'volume2' : 'volumeX'} title={t('Sound in the video')} on={sound} size={36} glyph={17} onClick={() => studio.setVideoSound(!sound)} />
           <GlyphButton icon="share" title={`${t('Export video')}  ⇧⌘E`} size={40} glyph={15} filled style={{ marginLeft: 6 }}
-            onClick={() => { studio.stop(); void import('../export/actions').then(m => m.exportVideoNow(studio, typing)) }} />
+            onClick={() => { studio.stop(); void import('../export/actions').then(m => m.exportVideoNow(studio, typing, sound)) }} />
         </div>
       </div>
     </div>

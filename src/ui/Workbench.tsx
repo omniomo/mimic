@@ -653,8 +653,8 @@ function keyboardShortcuts(studio: Studio) {
       case 'ArrowDown': ev.preventDefault(); studio.moveSelection(1); break
       case ' ': {
         ev.preventDefault()
-        void import('../video/timeline').then(({ Timeline }) => {
-          const tl = new Timeline(studio.project, true)
+        void Promise.all([import('../video/timeline'), import('../sound/profile')]).then(([{ Timeline }, { typeOutOn }]) => {
+          const tl = new Timeline(studio.project, typeOutOn(), false)
           studio.play(s.selection ? tl.begin(s.selection) ?? 0 : 0)
         })
         break

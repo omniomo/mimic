@@ -6,6 +6,7 @@ import { zip } from './zip'
 import { download, exportFile, fileName, projectTitle } from '../app/projects'
 import { cancelExport } from '../store/studio'
 import { t } from '../i18n'
+import { typeOutOn, videoSoundOn } from '../sound/profile'
 
 async function deliver(files: { name: string; blob: Blob }[], base: string) {
   if (!files.length) return
@@ -77,11 +78,11 @@ export async function exportEntryNow(studio: Studio, id: string) {
   })
 }
 
-export async function exportVideoNow(studio: Studio, typing = true) {
+export async function exportVideoNow(studio: Studio, typing = typeOutOn(), sound = videoSoundOn(studio.project.template)) {
   const p = studio.project
   await job(studio, t('Video'), async progress => {
     const { renderVideo } = await import('../video/video')
-    const out = await renderVideo(p, typing, progress, () => cancelExport.current)
+    const out = await renderVideo(p, typing, sound, progress, () => cancelExport.current)
     const b = base(studio)
     const files = [{ blob: out.mp4, name: fileName(b, 'mp4') }]
     if (out.wav) {

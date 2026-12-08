@@ -10,10 +10,19 @@ export async function mixTimeline(tl: Timeline, seconds: number): Promise<Float3
   const mix = new Float32Array(count)
   for (const cue of tl.cues) {
     const data = samplesFor(cue.sound, cue.seconds)
+    if (!data.length) continue
+    const gain = cue.gain ?? 1
+    const rate = cue.rate ?? 1
     const start = Math.floor(cue.time * SAMPLE_RATE)
     if (start >= count) continue
-    const end = Math.min(count, start + data.length)
-    for (let k = start; k < end; k++) mix[k] += data[k - start]
+    // Played back a hair faster or slower (rate), so the same recording never repeats exactly.
+    const end = Math.min(count, start + Math.floor((data.length - 1) / rate))
+    for (let k = start; k < end; k++) {
+      const x = (k - start) * rate
+      const i = Math.floor(x)
+      const f = x - i
+      mix[k] += (data[i] * (1 - f) + data[i + 1] * f) * gain
+    }
   }
   limit(mix)
   return mix

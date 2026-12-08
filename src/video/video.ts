@@ -38,10 +38,10 @@ export async function videoSupport(): Promise<string | undefined> {
 
 export interface VideoResult { mp4: Blob; wav?: Blob }
 
-export async function renderVideo(p: Project, typing: boolean, onProgress: (done: number, total: number) => void, cancelled: () => boolean): Promise<VideoResult> {
+export async function renderVideo(p: Project, typing: boolean, sound: boolean, onProgress: (done: number, total: number) => void, cancelled: () => boolean): Promise<VideoResult> {
   const codec = await videoSupport()
   if (!codec) throw new Error('no-webcodecs')
-  const tl = new Timeline(p, typing)
+  const tl = new Timeline(p, typing, sound)
   const frames = Math.max(1, Math.ceil(tl.duration * FPS))
   await prepare(p)
   const view = new Offscreen()
@@ -215,10 +215,16 @@ export async function renderVideo(p: Project, typing: boolean, onProgress: (done
     view.dispose()
   }
   if (!avcC) throw new Error('no-avcC')
+  const video = { width: VIDEO_W, height: VIDEO_H, timescale: FPS * 1000, avcC, samples }
+  // Sound off: no audio track at all, so an editor doesn't show an empty one.
+  if (!sound || !tl.cues.length) {
+    onProgress(frames + 10, frames + 10)
+    return { mp4: writeMP4(video) }
+  }
   const mix = await mixTimeline(tl, frames / FPS)
   const audio = await encodeAAC(mix)
   onProgress(frames + 10, frames + 10)
-  const mp4 = writeMP4({ width: VIDEO_W, height: VIDEO_H, timescale: FPS * 1000, avcC, samples }, audio)
+  const mp4 = writeMP4(video, audio)
   return { mp4, wav: audio ? undefined : writeWAV(mix, SAMPLE_RATE) }
 }
 

@@ -2,7 +2,7 @@
 // Files are 48 kHz mono WAV in public/sounds, trimmed and loudness-matched.
 
 export type Cue =
-  // in videos
+  // in videos (image, recall, system, stream and otherTyping are no longer used: see sound/profile.ts)
   | 'send' | 'receive' | 'tick' | 'image' | 'recall' | 'pat' | 'system' | 'react' | 'comment' | 'reply'
   | 'notify' | 'stream' | 'otherTyping'
   // editing only
@@ -101,8 +101,12 @@ function bufferOf(data: Float32Array) {
   return buffer
 }
 
+/** Editing makes no clicks of its own: only the sounds a video can have, and a refusal. */
+const EDITING_ONLY = new Set<Cue>(['select', 'lift', 'drop', 'target', 'delete', 'undo', 'redo', 'toggle', 'edit', 'commit', 'save'])
+
 /** Play a cue now (or `delay` seconds from now). */
-export function play(cue: Cue, opts: { delay?: number; seconds?: number; force?: boolean } = {}) {
+export function play(cue: Cue, opts: { delay?: number; seconds?: number; force?: boolean; gain?: number; rate?: number } = {}) {
+  if (EDITING_ONLY.has(cue)) return
   if (!opts.force && !soundEnabled()) return
   if (cue === 'tick') {
     const now = performance.now()
@@ -115,8 +119,9 @@ export function play(cue: Cue, opts: { delay?: number; seconds?: number; force?:
     const c = context()
     const src = c.createBufferSource()
     src.buffer = bufferOf(data)
+    src.playbackRate.value = opts.rate ?? 1
     const gain = c.createGain()
-    gain.gain.value = 0.9
+    gain.gain.value = 0.9 * (opts.gain ?? 1)
     src.connect(gain).connect(c.destination)
     src.onended = () => playing.delete(src)
     playing.add(src)
