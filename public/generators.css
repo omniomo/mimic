@@ -19,7 +19,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* top */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1120px; margin: 0 auto; padding: 18px var(--pad); }
 .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.2px; }
-.brand .mark { width: 30px; height: 30px; }
+.brand .mark { width: 30px; height: 30px; border-radius: 7px; }
 .top-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
 .top-links a:not(.pill) { color: var(--gray); text-decoration: none; }
 .top-links a:not(.pill):hover { color: var(--ink); }
@@ -70,8 +70,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .also { margin-top: 48px; font-size: 14px; color: var(--gray); }
 
 .foot { max-width: 1120px; margin: clamp(72px, 10vw, 120px) auto 0; padding: 28px var(--pad) 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--charcoal); }
-.foot p { margin: 0 0 6px; }
-.foot .quiet { color: var(--gray); font-size: 13px; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.foot-row a { color: var(--charcoal); text-decoration: none; }
+.foot-row a:hover { color: var(--ink); }
+.foot .omo { color: var(--ink); }
+.foot .omo svg { display: block; height: 18px; width: auto; }
+.foot .grow { flex: 1; }
+.foot .quiet { margin: 14px 0 0; color: var(--gray); font-size: 13px; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }

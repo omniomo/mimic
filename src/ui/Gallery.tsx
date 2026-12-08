@@ -13,6 +13,7 @@ import { useAsset } from '../store/assets'
 import { play } from '../sound/board'
 import { t, locale, setLocale } from '../i18n'
 import { Lu } from './icons'
+import { OmoMark } from './omo'
 import { GlyphButton, TEMPLATE_GLYPH, cx } from './kit'
 import { pickFile } from '../store/studio'
 
@@ -99,6 +100,16 @@ export function Gallery({ onOpen }: { onOpen: (id: string) => void }) {
       )}
       <Recent works={works} width={width} margin={margin} onOpen={onOpen}
         onDeleted={(title, undo) => setDeleted({ title, undo })} />
+      <div className="g-space" />
+      <footer className="g-foot" style={{ marginLeft: margin, marginRight: margin }}>
+        <a className="g-omo" href="https://ooooomo.com/" aria-label={t('Made by OMO')} title={t('Made by OMO')}><OmoMark /></a>
+        <a href="https://github.com/omniomo/mimic">GitHub</a>
+        <a href="https://github.com/omniomo/mimic/issues">{t('Feedback')}</a>
+        <a href={locale === 'zh' ? '/zh/generators/' : '/generators/'}>{t('All generators')}</a>
+        <span className="grow" />
+        <span>{t('Free and open source. Nothing is uploaded.')}</span>
+        <span translate="no">© 2026 OMO Lab</span>
+      </footer>
       {collapsed && (
         <div className="g-compact" style={{ paddingLeft: margin, paddingRight: margin }}>
           <span className="g-compact-title">{t('Projects')}</span>

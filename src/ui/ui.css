@@ -111,7 +111,15 @@ button { font: inherit; color: inherit; }
 
 /* MARK: projects */
 
-.gallery { position: relative; height: 100%; overflow-y: auto; overflow-x: hidden; padding-bottom: 48px; }
+.gallery { position: relative; height: 100%; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; }
+.gallery > * { flex-shrink: 0; }
+/* The footer sits at the bottom of the window, or after the last project when there are many. */
+.g-space { flex: 1 0 56px; }
+.g-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 22px 0 28px; border-top: 1px solid rgba(11, 11, 12, 0.08); font-size: 13px; color: var(--gray); }
+.g-foot a { color: var(--charcoal); text-decoration: none; }
+.g-foot a:hover { color: var(--ink); }
+.g-omo { color: var(--ink) !important; padding: 2px 0; }
+@media (max-width: 559px) { .g-foot .grow { display: none; } }
 .g-header { display: flex; align-items: center; gap: 2px; padding-top: 22px; padding-bottom: 16px; }
 .g-mark { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -0.2px; }
 /* What Mimic is, beside the name: the first thing a visitor from a search reads. Phones keep only the name. */

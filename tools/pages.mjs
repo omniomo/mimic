@@ -16,14 +16,11 @@ const PUBLIC = join(ROOT, 'public')
 const SITE = 'https://mimic.ooooomo.com'
 const TODAY = new Date().toISOString().slice(0, 10)
 
-// The mark, in currentColor (public/favicon.svg without its colour switch).
-const MARK = readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8')
-  .replace(/<style>.*?<\/style>/s, '')
-  .replace(' width="64" height="64"', ' class="mark" aria-hidden="true" focusable="false"')
-  .replace('fill="none"', 'fill="none" stroke="currentColor"')
-  .replaceAll(' class="s"', '')
-  .replaceAll(' class="f"', ' fill="currentColor"')
-  .trim()
+// Mimic's icon (public/favicon.png: the two bubbles on ink, 64 px) next to the name.
+const MARK = '<img class="mark" src="/favicon.png" alt="" width="30" height="30">'
+
+// OMO's wordmark, as in the footer of every OMO site (ooooomo.com's shared footer). currentColor.
+const OMO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="502 305 282 106" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M23.147,-42C7.715333 -42 -7.716333 -42 -23.148 -42C-41.847 -42 -57.005 -26.84 -57.005 -8.14C-57.005 -2.743333 -57.005 2.653333 -57.005 8.05C-57.005 26.75 -41.847 41.9 -23.148 41.9C-7.716333 41.9 7.715333 41.9 23.147 41.9C41.846 41.9 57.005 26.75 57.005 8.05C57.005 2.653333 57.005 -2.743333 57.005 -8.14C57.005 -26.84 41.846 -42 23.147 -42ZM24.626,-24.3C24.620667 -24.3 24.615333 -24.3 24.61 -24.3C14.242 -24.3 5.837 -15.9 5.837 -5.53C5.837 -1.88 5.837 1.77 5.837 5.42C5.837 15.78 14.242 24.19 24.61 24.19C24.615333 24.19 24.620667 24.19 24.626 24.19C34.994 24.19 43.399 15.78 43.399 5.42C43.399 1.77 43.399 -1.88 43.399 -5.53C43.399 -15.9 34.994 -24.3 24.626 -24.3Z" transform="translate(571.005 360) rotate(0) scale(1 1)"/><path fill="currentColor" fill-rule="evenodd" d="M0,-42C0 -42 0 -42 0 -42C-14.635 -42 -26.5 -33.34 -26.5 -22.66C-26.5 -7.553333 -26.5 7.553333 -26.5 22.66C-26.5 33.34 -14.635 42 0 42C0 42 0 42 0 42C14.636 42 26.5 33.34 26.5 22.66C26.5 7.553333 26.5 -7.553333 26.5 -22.66C26.5 -33.34 14.636 -42 0 -42ZM7.603,-24.3C7.603 -24.3 7.603 -24.3 7.603 -24.3C4.086 -24.3 1.236 -21.45 1.236 -17.93C1.236 -6.013333 1.236 5.903333 1.236 17.82C1.236 21.34 4.086 24.19 7.603 24.19C7.603 24.19 7.603 24.19 7.603 24.19C11.119 24.19 13.969 21.34 13.969 17.82C13.969 5.903333 13.969 -6.013333 13.969 -17.93C13.969 -21.45 11.119 -24.3 7.603 -24.3Z" transform="translate(740.225 360) rotate(0) scale(1 1)"/><path fill="currentColor" fill-rule="evenodd" d="M52.565,-75.16C51.53 -67.576667 50.495 -59.993333 49.46 -52.41C49.089 -49.7 47.424 -49.4 46.865 -51.94C44.874 -59.94 42.883 -67.94 40.892 -75.94C39.808 -80.87 38.263 -84 35.794 -84C25.727667 -84 15.661333 -84 5.595 -84C2.504 -84 0 -78.42 0 -71.53C0 -49.763333 0 -27.996667 0 -6.23C0 -2.79 1.252 0 2.798 0C10.491 0 18.184 0 25.877 0C27.422 0 28.674 -2.79 28.674 -6.23C28.674 -11.15 28.674 -16.07 28.674 -20.99C28.674 -22.64 29.674 -23.16 30.003 -21.68C31.077667 -16.78 32.152333 -11.88 33.227 -6.98C34.164 -2.71 36.116 0 38.256 0C44.200667 0 50.145333 0 56.09 0C58.551 0 60.726 -3.58 61.44 -8.84C61.899 -12.2 62.358 -15.56 62.817 -18.92C63.048 -20.63 64.188 -20.26 64.188 -18.47C64.188 -14.39 64.188 -10.31 64.188 -6.23C64.188 -2.79 65.44 0 66.986 0C67.391667 0 67.797333 0 68.203 0C69.748 0 71 -2.79 71 -6.23C71 -29.036667 71 -51.843333 71 -74.65C71 -79.81 69.119 -84 66.804 -84C63.843333 -84 60.882667 -84 57.922 -84C55.46 -84 53.285 -80.42 52.572 -75.16C52.569667 -75.16 52.567333 -75.16 52.565 -75.16Z" transform="translate(635.725 402) rotate(0) scale(1 1)"/></svg>`
 
 // ---------------------------------------------------------------- the apps
 // form: chat | comments | feed (rules.ts). cards: comment cards; stickers: "Reply to …'s comment" stickers.
@@ -242,7 +239,7 @@ const WORDS = {
       ['Can I make a video, not just a screenshot?', 'Yes. Mimic exports an MP4 that plays the scene out, ready for your editor.'],
       [`Is this the real ${app.name}?`, `No. Mimic isn’t affiliated with ${app.name}: it draws a look-alike for videos, stories and mockups. Please don’t use it to pass off a conversation as real, or to put words in real people’s mouths.`],
     ],
-    foot: 'Mimic is free and open source.', made: 'Made by', notAffiliated: 'Mimic isn’t affiliated with the apps it draws.',
+    foot: 'Mimic is free and open source.', made: 'Made by OMO', feedback: 'Feedback', notAffiliated: 'Mimic isn’t affiliated with the apps it draws.',
     indexTitle: 'Fake Chat & Comment Generators: 15 Apps, With Video | Mimic',
     indexDescription: 'Free generators for fake chats and comment sections: iMessage, WhatsApp, Snapchat, Telegram, Instagram, YouTube, TikTok, Discord, ChatGPT, WeChat and more.',
     indexH1: 'Chat and comment generators',
@@ -272,7 +269,7 @@ const WORDS = {
       ['能做视频吗？', '能。Mimic 可以导出 MP4，直接拖进剪辑软件。'],
       [`这是真的${app.zh.name}吗？`, `不是。Mimic 和${app.zh.name}没有关系，只是画一个看起来像的画面，用在视频、故事和设计稿里。请不要用它冒充真实对话，或者替真实的人编造言论。`],
     ],
-    foot: 'Mimic 免费开源。', made: '出品：', notAffiliated: 'Mimic 与它画出的各个 App 没有关系。',
+    foot: 'Mimic 免费开源。', made: 'OMO 出品', feedback: '反馈', notAffiliated: 'Mimic 与它画出的各个 App 没有关系。',
     indexTitle: '聊天记录和评论区生成器：微信、朋友圈、抖音、B站、小红书 | Mimic',
     indexDescription: '免费在线生成微信聊天记录、朋友圈、抖音评论、B站评论、小红书评论的截图和视频，不用注册，没有水印，在浏览器里完成。',
     indexH1: '聊天记录和评论区生成器',
@@ -304,7 +301,6 @@ function head({ lang, title, description, canonical, alternates = [] }) {
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">${alt}
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mimic">
@@ -316,7 +312,7 @@ function head({ lang, title, description, canonical, alternates = [] }) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}/og.png">
-<link rel="stylesheet" href="/generators.css?v=1">`
+<link rel="stylesheet" href="/generators.css?v=2">`
 }
 
 function top(lang, otherHref) {
@@ -330,8 +326,14 @@ function top(lang, otherHref) {
 function foot(lang) {
   const w = WORDS[lang]
   return `<footer class="foot">
-<p>${w.foot} <a href="https://github.com/omniomo/mimic">GitHub</a> · ${w.made} <a href="https://ooooomo.com/">OMO</a></p>
-<p class="quiet">${w.notAffiliated}</p>
+<div class="foot-row">
+<a class="omo" href="https://ooooomo.com/" aria-label="${w.made}">${OMO}</a>
+<a href="https://github.com/omniomo/mimic">GitHub</a>
+<a href="https://github.com/omniomo/mimic/issues">${w.feedback}</a>
+<span class="grow"></span>
+<span translate="no">© 2026 OMO Lab</span>
+</div>
+<p class="quiet">${w.foot} ${w.notAffiliated}</p>
 </footer>`
 }
 
