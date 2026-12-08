@@ -11,9 +11,10 @@ import { createProject, deleteProject, download, duplicateProject, exportFile, f
 import { stillPlayback } from '../video/timeline'
 import { useAsset } from '../store/assets'
 import { play } from '../sound/board'
-import { t, locale, setLocale } from '../i18n'
+import { t, locale, localeHome, localeInfo } from '../i18n'
 import { Lu } from './icons'
 import { OmoMark } from './omo'
+import { LanguageMenu } from './LanguageMenu'
 import { GlyphButton, TEMPLATE_GLYPH, cx } from './kit'
 import { pickFile } from '../store/studio'
 
@@ -52,7 +53,6 @@ export function Gallery({ onOpen }: { onOpen: (id: string) => void }) {
   const [deleted, setDeleted] = useState<{ title: string; undo: () => Promise<void> }>()
   const [notice, setNotice] = useState<string>()
   const [dropping, setDropping] = useState(false)
-  const [, force] = useState(0)
 
   const start = async (f: Family, example = false) => {
     try { localStorage.setItem(LAST_FAMILY, f) } catch { /* ignore */ }
@@ -91,8 +91,6 @@ export function Gallery({ onOpen }: { onOpen: (id: string) => void }) {
         <p className="g-tagline">{t('Chat and comment screenshots for your videos')}</p>
         <span className="grow" />
         <GlyphButton icon="upload" title={t('Import')} size={30} glyph={16} tint="var(--gray)" onClick={async () => importFiles(await pickFile('.mimic,application/json', true))} />
-        <GlyphButton icon="languages" title={locale === 'zh' ? 'English' : '中文'} size={30} glyph={16} tint="var(--gray)"
-          onClick={() => { setLocale(locale === 'zh' ? 'en' : 'zh'); force(n => n + 1) }} />
       </div>
       <Deck width={width} card={card} height={cardH} family={family} onFamily={setFamily} onStart={f => void start(f)} />
       {!works.length && (
@@ -105,9 +103,10 @@ export function Gallery({ onOpen }: { onOpen: (id: string) => void }) {
         <a className="g-omo" href="https://ooooomo.com/" aria-label={t('Made by OMO')} title={t('Made by OMO')}><OmoMark /></a>
         <a href="https://github.com/omniomo/mimic">GitHub</a>
         <a href="https://github.com/omniomo/mimic/issues">{t('Feedback')}</a>
-        <a href={locale === 'zh' ? '/zh/generators/' : '/generators/'}>{t('All generators')}</a>
+        <a href={`${localeHome()}generators/`}>{t('All generators')}</a>
         <span className="grow" />
         <span>{t('Free and open source. Nothing is uploaded.')}</span>
+        <LanguageMenu />
         <span translate="no">© 2026 OMO Lab</span>
       </footer>
       {collapsed && (
@@ -205,7 +204,7 @@ function Deck({ width, card, height, family, onFamily, onStart }: {
 // MARK: recent projects
 
 function relative(ms: number) {
-  const fmt = new Intl.RelativeTimeFormat(locale === 'zh' ? 'zh-CN' : 'en', { numeric: 'always', style: 'short' })
+  const fmt = new Intl.RelativeTimeFormat(localeInfo().lang, { numeric: 'always', style: 'short' })
   const s = (ms - Date.now()) / 1000
   const units: [Intl.RelativeTimeFormatUnit, number][] = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]
   for (const [unit, size] of units) if (Math.abs(s) >= size) return fmt.format(Math.round(s / size), unit)

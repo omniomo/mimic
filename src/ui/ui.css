@@ -120,6 +120,16 @@ button { font: inherit; color: inherit; }
 .g-foot a:hover { color: var(--ink); }
 .g-omo { color: var(--ink) !important; padding: 2px 0; }
 @media (max-width: 559px) { .g-foot .grow { display: none; } }
+/* The language menu, as on every OMO site: opens upward from the footer. */
+.lang { position: relative; }
+.lang summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; user-select: none; color: var(--charcoal); }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover { color: var(--ink); }
+.lang-menu { position: absolute; right: -8px; bottom: calc(100% + 12px); z-index: 30; min-width: 168px; padding: 6px; display: flex; flex-direction: column; background: #fff; border-radius: 14px; box-shadow: 0 0 0 0.5px rgba(11, 11, 12, 0.12), 0 18px 40px -12px rgba(11, 11, 12, 0.25); }
+.lang-menu a { padding: 8px 12px; border-radius: 9px; font-size: 14px; line-height: 1.2; color: var(--charcoal); }
+.lang-menu a:hover { background: #F2F2F0; color: var(--ink); }
+.lang-menu a[aria-current] { color: var(--ink); font-weight: 600; }
+@media (max-width: 559px) { .lang-menu { right: auto; left: -8px; } }
 .g-header { display: flex; align-items: center; gap: 2px; padding-top: 22px; padding-bottom: 16px; }
 .g-mark { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -0.2px; }
 /* What Mimic is, beside the name: the first thing a visitor from a search reads. Phones keep only the name. */

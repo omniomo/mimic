@@ -1,6 +1,8 @@
 // Every sound is a real CC0 recording (see SOUNDS.md), never synthesized. What you hear while editing is what the video gets.
 // Files are 48 kHz mono WAV in public/sounds, trimmed and loudness-matched.
 
+import { PUBLIC_BASE } from '../app/paths'
+
 export type Cue =
   // in videos (image, recall, system, stream and otherTyping are no longer used: see sound/profile.ts)
   | 'send' | 'receive' | 'tick' | 'image' | 'recall' | 'pat' | 'system' | 'react' | 'comment' | 'reply'
@@ -22,7 +24,7 @@ export function loadSounds(): Promise<void> {
     const decoder = new OfflineAudioContext(1, 1, SAMPLE_RATE)
     await Promise.all(FILES.map(async name => {
       try {
-        const res = await fetch(`${import.meta.env.BASE_URL}sounds/${name}.wav`)
+        const res = await fetch(`${PUBLIC_BASE}sounds/${name}.wav`)
         if (!res.ok) return
         const buffer = await decoder.decodeAudioData(await res.arrayBuffer())
         const mono = new Float32Array(buffer.length)

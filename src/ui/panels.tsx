@@ -718,7 +718,7 @@ export function ImportSheet() {
   const area = useRef<HTMLTextAreaElement>(null)
   useEffect(() => { const id = window.setTimeout(() => area.current?.focus(), 220); return () => window.clearTimeout(id) }, [])
   const close = () => studio.closeFloating()
-  const zh = locale === 'zh'
+  const zh = locale === 'zh' || locale === 'zh-hant'
   const sample = zh ? (chat ? SAMPLES.zhChat : SAMPLES.zhComments) : (chat ? SAMPLES.enChat : SAMPLES.enComments)
   const paste = () => {
     if (!text.trim()) return

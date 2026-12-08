@@ -1,5 +1,6 @@
 // Operations on the content. Pure functions over a mutable draft (the store clones before calling them).
 
+import { PUBLIC_BASE } from '../app/paths'
 import {
   allows, contactOf, has, hasSelf, isAssistant, isChat, isNoticeKind, projectRules, rulesOf, viewerOf, visibleEntries,
 } from './rules'
@@ -19,7 +20,7 @@ export const CRITTERS = [
 ] as const
 
 export const critterIndex = (color: number) => ((color % CRITTERS.length) + CRITTERS.length) % CRITTERS.length
-export const critterURL = (color: number) => `${import.meta.env.BASE_URL}avatars/${CRITTERS[critterIndex(color)]}.jpg`
+export const critterURL = (color: number) => `${PUBLIC_BASE}avatars/${CRITTERS[critterIndex(color)]}.jpg`
 
 export function freshCritter(used: number[]): number {
   const taken = new Set(used.map(critterIndex))

@@ -6,7 +6,7 @@ import { FAMILIES, familyBase, rememberAssistant, type Family } from '../model/t
 import { loadLibrary } from '../store/library'
 import { requestPersistence } from '../store/db'
 import { unlockAudio } from '../sound/board'
-import { locale, setLocale } from '../i18n'
+import { settleLocale } from '../i18n'
 
 type Route = { kind: 'gallery' } | { kind: 'project'; id: string }
 
@@ -35,7 +35,7 @@ export function App() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    setLocale(locale)
+    settleLocale()
     void Promise.all([loadProjects(), loadLibrary()])
       .then(() => makeFromLink().catch(() => undefined))
       .then(id => {
