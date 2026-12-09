@@ -1,6 +1,7 @@
 // One sample conversation per scene ("Load an example" and the gallery thumbnails).
+// Each sample fits one 390×844 screen: the workbench draws the whole page, so a longer one makes the phone taller than a phone.
 
-import { blankProject, findPerson, importScript, zhen } from './project'
+import { addPerson, blankProject, findPerson, importScript, zhen } from './project'
 import { has, isChat, rulesOf } from './rules'
 import type { Entry, Project, Template, Thinking } from './types'
 import { makeEntry } from './types'
@@ -76,18 +77,13 @@ jpg_or_else: The way you checked the plastic twice after last week's comments �
   tiktok: `kneecap.jpg: did the cat just close your laptop mid call
 > nori.jpeg: he heard “quick sync” and made a decision
 outofmiso: the little look at the camera after 😭
-> tabhoarder: like yes i am available for questions
 roomtemp.exe: i need him on my team`,
   douyin: `半格电：它进电梯怎么还回头看了一眼，怕我跟它抢单？
 > 这条先别剪：它等我刷卡呢，已经蹭了三次楼
 缓冲中：听到「请让一让」我真把腿缩了
 > 不要葱谢谢：回复 @缓冲中：我也是，隔着屏幕呢
 今天不加冰：所以外卖送到了吗 我比它急`,
-  xiaohongshu: `卷卷没醒：是原相机吗 这个灰蓝好漂亮
-> 雾面小满：是的，曝光往下拉一格就行
-耳机只剩左边：[语音 12]
-梨先不削：看到帽子那句已经晚了。我的帽子现在应该在天津。
-拖延有时差：想问从礼堂走过去要多久呀 我妈只接受十分钟以内`,
+  xiaohongshu: `梨先不削：看到帽子那句的时候，帽子已经在天津了。`,
   snapchatDirect: `[Today 9:38 PM]
 Rue: please tell me this isn't your tote
 Rue: [snap]
@@ -113,14 +109,10 @@ RoomBot: 1 member in Lounge: jpegrot [引用 soup.dev：who's in vc with their m
 packetloss: @jpegrot can you bring popcorn
 jpegrot: that's my gpu
 jpegrot: and no you can't have any [edited]`,
-  wechatMoments: `梨先不削：特意挑了个靠窗的位置，太阳把我手机晒关机了。被迫享受当下。
+  wechatMoments: `梨先不削：太阳把我手机晒关机了。被迫享受当下。
 > 阿椰：哪家啊 想去坐会儿
-> 梨先不削 回复 阿椰：武康路路口那家。怕热就坐里面，外面那排是烤盘。
-> 周三不上线：我带充电宝来
-阿昼：猫坐我键盘上回了同事一个「好」。目前是今天唯一确认的事。
-> 不要葱谢谢：至少它回了
-不要葱谢谢：买了个模拟日出的闹钟。今天它日出了两次，我一次都没起。
-[赞 梨先不削]`,
+> 梨先不削 回复 阿椰：外面那排是烤盘。
+阿昼：猫坐我键盘上回了同事一个「好」。目前是今天唯一确认的事。`,
 }
 
 export function exampleProject(template: Template): Project {
@@ -197,34 +189,34 @@ function decorateNewScenes(p: Project) {
       p.authorID = person('nori.jpeg')
       const author = p.people.find(x => x.id === p.authorID)
       if (author) author.verified = true
-      setEach(p, ['2h', '1h', '45m', '30m', '12m'], (e, v) => { e.metadata = v })
-      setEach(p, ['18.2K', '2,301', '512', '18', '96'], (e, v) => { e.likes = v })
+      setEach(p, ['2h', '1h', '45m', '12m'], (e, v) => { e.metadata = v })
+      setEach(p, ['18.2K', '2,301', '512', '96'], (e, v) => { e.likes = v })
       p.entries[0].authorLiked = true
       p.entries[0].replies = '326'
       p.commentCount = '1,284'
       break
     }
     case 'xiaohongshu':
-      p.authorID = person('雾面小满')
-      setEach(p, ['11-05 北京', '11-05 河北', '11-05 上海', '11-06 江苏', '11-06 浙江'], (e, v) => { e.metadata = v })
-      setEach(p, ['236', '41', '89', '12', '7'], (e, v) => { e.likes = v })
-      p.entries[0].replies = '18'
+      p.authorID = person('雾面小满') ?? addPerson(p, '雾面小满')
+      setEach(p, ['11-06 江苏'], (e, v) => { e.metadata = v })
+      setEach(p, ['236'], (e, v) => { e.likes = v })
       p.noteTitle = '阿那亚傍晚机位｜帽子别戴松的'
-      p.noteText = '五点从礼堂往北走，人会少一点。风是真的大，建议扎头发。我以为在拍海，回家一看，一半是我的刘海。\n#阿那亚 #海边散步'
+      p.noteText = '我以为在拍海，回家一看，一半是我的刘海。\n#阿那亚 #海边散步'
       p.noteMeta = '编辑于 11-05 河北'
       p.noteLikes = '2.1万'
       p.noteSaves = '8032'
       p.commentCount = '1284'
       break
     case 'wechatMoments': {
-      p.selfID = person('不要葱谢谢')
+      const someone = (name: string) => person(name) ?? addPerson(p, name)
+      p.selfID = someone('不要葱谢谢')
       for (const e of p.entries) e.metadata = ''
       const posts = p.entries.filter(e => !e.isReply)
       const times = ['2小时前', '昨天', '3天前']
       posts.forEach((e, k) => { e.metadata = times[k % times.length] })
       if (posts[0]) {
         posts[0].detail = '上海 · 武康路'
-        posts[0].likers = ['周三不上线', '阿椰', '阿昼', '不要葱谢谢'].map(person).filter((x): x is string => !!x)
+        posts[0].likers = ['周三不上线', '阿椰', '阿昼', '不要葱谢谢'].map(someone)
       }
       const mine = [...posts].reverse().find(e => e.personID === p.selfID)
       if (mine) mine.audience = 'partial'
@@ -261,18 +253,18 @@ function assistantExample(template: Template): Project {
   switch (template) {
     case 'gemini':
       p.entries = [
-        ask('I have 64 tabs open and one of them is a recipe. Is there a way to close all of them without finding out which one?'),
-        reply('Yes. **Bookmark all open tabs** in one folder, then close them. You can open the folder again when you need it.\n\n- Open your browser’s **Bookmarks** menu and look for the option to bookmark all tabs.\n- Name the folder something searchable, like **pasta + 63 witnesses**.', { seconds: 6 }, ['Chrome Help', 'Mozilla Support']),
+        ask('64 tabs open and one of them is a recipe. can i close them all without finding out which one?'),
+        reply('Yes. **Bookmark all tabs** into one folder, then close them. Name it something searchable, like **pasta + 63 witnesses**.', { seconds: 6 }, ['Chrome Help', 'Mozilla Support']),
         ask('wait i think the recipe is in my other window'),
-        reply('The command saves tabs from **the current window**. Repeat it in the other window. You can name that folder **pasta, appeal pending**.'),
+        reply('That only saves **the current window**. Do the other one too, and name it **pasta, appeal pending**.'),
       ]
       p.title = '64 open tabs'
       break
     case 'deepseek':
       p.entries = [
         ask('别人问我周末干嘛了，怎么把「在家等外卖」说得像真的有安排？'),
-        reply('看你俩有多熟：\n\n1. **同事**：「在家休息了一下，试了家新店。」\n2. **朋友**：「周末主要在看一个小蓝点怎么在我家附近绕了三圈。」\n3. **一起点外卖的朋友**：「我周六那单周日才吃完，算跨天活动。」',
-          { seconds: 12, text: '这是闲聊，用户想要几句拿来就能发的话。按关系远近给三种口气。等餐时一直看骑手地图这点很具体，熟人应该听得懂。', open: true }),
+        reply('看你俩有多熟：\n\n1. **同事**：「在家休息了一下，试了家新店。」\n2. **朋友**：「周末主要在看一个小蓝点怎么在我家附近绕了三圈。」\n3. **饭搭子**：「那单吃到周日，算跨天活动。」',
+          { seconds: 12, text: '闲聊，要几句能直接发的话。按关系远近给三种口气。', open: true }),
         ask('那他要是问好不好吃呢'),
         reply('「饭不错，建议吃饱了再点。」', { seconds: 5 }),
       ]
@@ -280,8 +272,8 @@ function assistantExample(template: Template): Project {
       break
     default:
       p.entries = [
-        ask('I moved 47 screenshots into a folder called sort-later. write me a commit message that sounds like progress'),
-        reply('**`chore: consolidate screenshots`**\n\nIt’s accurate. The screenshots had 47 addresses and now they have one.\n\n- For a team repo: `chore: move reference images into one folder`\n- For your own repo: `chore: put the mess behind a door`', { seconds: 12 }),
+        ask('moved 47 screenshots into a folder called sort-later. make the commit sound like progress'),
+        reply('**`chore: consolidate screenshots`**\n\nIt’s accurate. The screenshots had 47 addresses and now they have one. If it’s just your repo: `chore: put the mess behind a door`', { seconds: 12 }),
         ask('what if the folder already has a folder called sort-later'),
         reply('At this point you can call it recursion.\n\n```bash\ngit commit -m "chore: defer sorting at a deeper level"\n```'),
       ]
