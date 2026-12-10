@@ -22,6 +22,9 @@ img { display: block; max-width: 100%; height: auto; }
 .brand .mark { width: 30px; height: 30px; border-radius: 7px; }
 .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border-radius: 18px; background: var(--ink); color: #fff; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; transition: transform 0.2s cubic-bezier(.2, .9, .3, 1.15); }
 .pill:hover { transform: translateY(-1px); }
+.top-end { display: inline-flex; align-items: center; gap: 14px; }
+.tools { display: inline-flex; color: var(--gray); }
+.tools:hover { color: var(--ink); }
 .pill:active { transform: scale(0.97); }
 .pill--big { min-height: 52px; padding: 0 26px; border-radius: 26px; font-size: 16px; }
 

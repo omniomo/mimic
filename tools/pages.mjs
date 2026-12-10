@@ -170,7 +170,7 @@ const WORDS = {
     },
     suffix: 'Screenshots & Video', free: 'Free, no watermark, nothing uploaded.',
     cta: 'Make one', open: 'Open Mimic', generators: 'Generators',
-    feedback: 'Feedback', made: 'Made by OMO', notAffiliated: 'Mimic isn’t affiliated with the apps it draws.',
+    feedback: 'Feedback', made: 'Made by OMO', tools: 'More tools from OMO', notAffiliated: 'Mimic isn’t affiliated with the apps it draws.',
     indexTitle: 'Fake Chat & Comment Generators: 15 Apps, With Video | Mimic',
     indexDescription: 'Free generators for fake chats and comment sections: iMessage, WhatsApp, Snapchat, Telegram, Instagram, YouTube, TikTok, Discord, ChatGPT, WeChat and more.',
     homeTitle: 'Mimic: Free Fake Chat & Comment Generator, With Video',
@@ -187,7 +187,7 @@ const WORDS = {
     },
     suffix: '截图和视频', free: '免费、无水印，什么都不上传。',
     cta: '开始做', open: '打开 Mimic', generators: '生成器',
-    feedback: '反馈', made: 'OMO 出品', notAffiliated: 'Mimic 与它画出的各个 App 没有关系。',
+    feedback: '反馈', made: 'OMO 出品', tools: 'OMO 的更多小工具', notAffiliated: 'Mimic 与它画出的各个 App 没有关系。',
     indexTitle: '聊天记录和评论区生成器：微信、朋友圈、抖音、B站、小红书 | Mimic',
     indexDescription: '免费在线生成微信聊天记录、朋友圈、抖音评论、B站评论、小红书评论的截图和视频，不用注册，没有水印，在浏览器里完成。',
     homeTitle: 'Mimic：免费的聊天记录和评论区生成器，能导出视频',
@@ -204,7 +204,7 @@ const WORDS = {
     },
     suffix: '截圖和影片', free: '免費、無浮水印，什麼都不上傳。',
     cta: '開始製作', open: '打開 Mimic', generators: '產生器',
-    feedback: '意見回饋', made: 'OMO 出品', notAffiliated: 'Mimic 與它畫出的各個 App 沒有關係。',
+    feedback: '意見回饋', made: 'OMO 出品', tools: 'OMO 的更多小工具', notAffiliated: 'Mimic 與它畫出的各個 App 沒有關係。',
     indexTitle: '假聊天和留言產生器：15 個 App，也能做影片 | Mimic',
     indexDescription: '免費產生 iMessage、WhatsApp、Instagram、YouTube、TikTok、Discord、微信等的假聊天和留言截圖與影片，不用註冊、沒有浮水印。',
     homeTitle: 'Mimic：免費的假聊天和留言產生器，能匯出影片',
@@ -221,7 +221,7 @@ const WORDS = {
     },
     suffix: 'スクショと動画', free: '無料・透かしなし・アップロードなし。',
     cta: '作ってみる', open: 'Mimic を開く', generators: 'ジェネレーター',
-    feedback: 'フィードバック', made: 'Made by OMO', notAffiliated: 'Mimic は、描いているアプリとは関係ありません。',
+    feedback: 'フィードバック', made: 'Made by OMO', tools: 'OMO のほかのツール', notAffiliated: 'Mimic は、描いているアプリとは関係ありません。',
     indexTitle: 'チャット画面・コメント欄メーカー：15 アプリ、動画にも | Mimic',
     indexDescription: 'iMessage、WhatsApp、Instagram、YouTube、TikTok、Discord、WeChat などのチャット画面やコメント欄を無料で作れます。動画にも対応。',
     homeTitle: 'Mimic：無料のチャット画面・コメント欄メーカー、動画にも',
@@ -238,7 +238,7 @@ const WORDS = {
     },
     suffix: '스크린샷과 영상', free: '무료, 워터마크 없음, 업로드 없음.',
     cta: '만들기', open: 'Mimic 열기', generators: '생성기',
-    feedback: '피드백', made: 'Made by OMO', notAffiliated: 'Mimic은 화면을 그리는 앱들과 관련이 없어요.',
+    feedback: '피드백', made: 'Made by OMO', tools: 'OMO의 다른 도구', notAffiliated: 'Mimic은 화면을 그리는 앱들과 관련이 없어요.',
     indexTitle: '가짜 채팅·댓글 생성기: 15개 앱, 영상까지 | Mimic',
     indexDescription: 'iMessage, WhatsApp, Instagram, YouTube, TikTok, Discord, 위챗 등의 가짜 채팅과 댓글 창을 무료로 만들어요. 영상도 돼요.',
     homeTitle: 'Mimic: 무료 가짜 채팅·댓글 생성기, 영상까지',
@@ -255,7 +255,7 @@ const WORDS = {
     },
     suffix: 'capturas y vídeo', free: 'Gratis, sin marca de agua, no se sube nada.',
     cta: 'Crear', open: 'Abrir Mimic', generators: 'Generadores',
-    feedback: 'Comentarios', made: 'Hecho por OMO', notAffiliated: 'Mimic no tiene relación con las apps que dibuja.',
+    feedback: 'Comentarios', made: 'Hecho por OMO', tools: 'Más herramientas de OMO', notAffiliated: 'Mimic no tiene relación con las apps que dibuja.',
     indexTitle: 'Generadores de chats y comentarios falsos: 15 apps, con vídeo | Mimic',
     indexDescription: 'Generadores gratis de chats y comentarios falsos: iMessage, WhatsApp, Snapchat, Telegram, Instagram, YouTube, TikTok, Discord, ChatGPT, WeChat y más.',
     homeTitle: 'Mimic: generador gratis de chats y comentarios falsos, con vídeo',
@@ -272,7 +272,7 @@ const WORDS = {
     },
     suffix: 'captures et vidéo', free: 'Gratuit, sans filigrane, rien n’est envoyé.',
     cta: 'Créer', open: 'Ouvrir Mimic', generators: 'Générateurs',
-    feedback: 'Avis', made: 'Fait par OMO', notAffiliated: 'Mimic n’est pas affilié aux apps qu’il dessine.',
+    feedback: 'Avis', made: 'Fait par OMO', tools: 'Plus d’outils d’OMO', notAffiliated: 'Mimic n’est pas affilié aux apps qu’il dessine.',
     indexTitle: 'Générateurs de faux chats et commentaires : 15 apps, avec vidéo | Mimic',
     indexDescription: 'Générateurs gratuits de faux chats et commentaires : iMessage, WhatsApp, Snapchat, Telegram, Instagram, YouTube, TikTok, Discord, ChatGPT, WeChat et plus.',
     homeTitle: 'Mimic : générateur gratuit de faux chats et commentaires, avec vidéo',
@@ -289,7 +289,7 @@ const WORDS = {
     },
     suffix: 'Screenshots & Video', free: 'Kostenlos, ohne Wasserzeichen, nichts wird hochgeladen.',
     cta: 'Loslegen', open: 'Mimic öffnen', generators: 'Generatoren',
-    feedback: 'Feedback', made: 'Von OMO', notAffiliated: 'Mimic hat nichts mit den Apps zu tun, die es nachzeichnet.',
+    feedback: 'Feedback', made: 'Von OMO', tools: 'Mehr Tools von OMO', notAffiliated: 'Mimic hat nichts mit den Apps zu tun, die es nachzeichnet.',
     indexTitle: 'Fake-Chat- und Kommentar-Generatoren: 15 Apps, mit Video | Mimic',
     indexDescription: 'Kostenlose Generatoren für Fake-Chats und Kommentarbereiche: iMessage, WhatsApp, Snapchat, Telegram, Instagram, YouTube, TikTok, Discord, ChatGPT, WeChat und mehr.',
     homeTitle: 'Mimic: kostenloser Fake-Chat- und Kommentar-Generator, mit Video',
@@ -306,7 +306,7 @@ const WORDS = {
     },
     suffix: 'capturas e vídeo', free: 'Grátis, sem marca d’água, nada é enviado.',
     cta: 'Criar', open: 'Abrir o Mimic', generators: 'Geradores',
-    feedback: 'Feedback', made: 'Feito pela OMO', notAffiliated: 'O Mimic não tem relação com os apps que desenha.',
+    feedback: 'Feedback', made: 'Feito pela OMO', tools: 'Mais ferramentas da OMO', notAffiliated: 'O Mimic não tem relação com os apps que desenha.',
     indexTitle: 'Geradores de conversas e comentários falsos: 15 apps, com vídeo | Mimic',
     indexDescription: 'Geradores grátis de conversas e comentários falsos: iMessage, WhatsApp, Snapchat, Telegram, Instagram, YouTube, TikTok, Discord, ChatGPT, WeChat e mais.',
     homeTitle: 'Mimic: gerador grátis de conversas e comentários falsos, com vídeo',
@@ -393,13 +393,18 @@ ${alternates(pathFor)}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}/og.png">
-<link rel="stylesheet" href="/generators.css?v=4">`
+<link rel="stylesheet" href="/generators.css?v=5">`
 }
+
+/** OMO Tools in the same language: the corner button and the OMO mark both go there. */
+const toolsHome = code => `https://tools.ooooomo.com${code === 'en' ? '/' : `/${code}/`}`
+const GRID = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>'
 
 function top(code) {
   return `<header class="top">
 <a class="brand" href="${home(code)}">${MARK}<span>Mimic</span></a>
-<a class="pill" href="${home(code)}">${esc(WORDS[code].open)}</a>
+<span class="top-end"><a class="tools" href="${toolsHome(code)}" title="${esc(WORDS[code].tools)}" aria-label="${esc(WORDS[code].tools)}">${GRID}</a>
+<a class="pill" href="${home(code)}">${esc(WORDS[code].open)}</a></span>
 </header>`
 }
 
@@ -415,7 +420,7 @@ function foot(code, pathFor) {
   const w = WORDS[code]
   return `<footer class="foot">
 <div class="foot-row">
-<a class="omo" href="https://ooooomo.com/" aria-label="${esc(w.made)}">${OMO}</a>
+<a class="omo" href="${toolsHome(code)}" aria-label="${esc(w.made)}">${OMO}</a>
 <a href="https://github.com/omniomo/mimic">GitHub</a>
 <a href="https://github.com/omniomo/mimic/issues">${esc(w.feedback)}</a>
 <span class="grow"></span>
@@ -538,7 +543,7 @@ ${alternates(home).split('\n').map(x => `    ${x.replace('>', ' />')}`).join('\n
     <noscript>
       <div class="g-noscript">
         <p>${esc(w.homeDescription)}</p>
-        <p><a href="${genPath(code)}">${esc(w.generators)}</a> · <a href="https://github.com/omniomo/mimic">GitHub</a> · <a href="https://ooooomo.com/">${esc(w.made)}</a></p>
+        <p><a href="${genPath(code)}">${esc(w.generators)}</a> · <a href="https://github.com/omniomo/mimic">GitHub</a> · <a href="${toolsHome(code)}">${esc(w.made)}</a></p>
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

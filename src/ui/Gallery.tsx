@@ -18,6 +18,9 @@ import { LanguageMenu } from './LanguageMenu'
 import { GlyphButton, TEMPLATE_GLYPH, cx } from './kit'
 import { pickFile } from '../store/studio'
 
+// OMO Tools, in the same language: the corner button and the OMO mark both go there
+const toolsHome = `https://tools.ooooomo.com${localeHome()}`
+
 const LAST_FAMILY = 'mimic.lastFamily'
 
 function readFamily(): Family {
@@ -91,6 +94,7 @@ export function Gallery({ onOpen }: { onOpen: (id: string) => void }) {
         <p className="g-tagline">{t('Chat and comment screenshots for your videos')}</p>
         <span className="grow" />
         <GlyphButton icon="upload" title={t('Import')} size={30} glyph={16} tint="var(--gray)" onClick={async () => importFiles(await pickFile('.mimic,application/json', true))} />
+        <a className="gb" href={toolsHome} title={t('More tools from OMO')} aria-label={t('More tools from OMO')} style={{ width: 30, height: 30, color: 'var(--gray)' }}><Lu name="grid" size={16} /></a>
       </div>
       <Deck width={width} card={card} height={cardH} family={family} onFamily={setFamily} onStart={f => void start(f)} />
       {!works.length && (
@@ -100,12 +104,11 @@ export function Gallery({ onOpen }: { onOpen: (id: string) => void }) {
         onDeleted={(title, undo) => setDeleted({ title, undo })} />
       <div className="g-space" />
       <footer className="g-foot" style={{ marginLeft: margin, marginRight: margin }}>
-        <a className="g-omo" href="https://ooooomo.com/" aria-label={t('Made by OMO')} title={t('Made by OMO')}><OmoMark /></a>
+        <a className="g-omo" href={toolsHome} aria-label={t('Made by OMO')} title={t('Made by OMO')}><OmoMark /></a>
         <a href="https://github.com/omniomo/mimic">GitHub</a>
         <a href="https://github.com/omniomo/mimic/issues">{t('Feedback')}</a>
         <a href={`${localeHome()}generators/`}>{t('All generators')}</a>
         <span className="grow" />
-        <span>{t('Free and open source. Nothing is uploaded.')}</span>
         <LanguageMenu />
         <span translate="no">© 2026 OMO Lab</span>
       </footer>
