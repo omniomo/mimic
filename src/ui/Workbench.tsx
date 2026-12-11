@@ -132,14 +132,19 @@ function Stage({ studio, p }: { studio: Studio; p: Project }) {
   const compact = width < compactWidth
   const cards = layout !== 'page'
   const bezel = compact ? (cards ? 0 : 5) : 8
-  // Narrow: the whole phone shrinks to the width (as on iPhone). Wide: a browser window is usually shorter than the
-  // phone, so a page shrinks a little to show the composer too — never below 0.7; past that, the stage scrolls.
+  // Narrow: the whole phone shrinks to the width (as on iPhone), and a page also to the height, so on a short phone
+  // (iPhone SE) the composer stays above the cast bar — never below 0.56; past that, the stage scrolls. Wide: a
+  // browser window is usually shorter than the phone, so a page shrinks a little to show the composer too — never
+  // below 0.7; past that, the stage scrolls.
+  const compactPadTop = 6
+  const compactPadBottom = cards ? 20 : 10
   const scale = compact
-    ? Math.min(1, Math.max(0.62, (width - 76 - bezel * 2) / PHONE_W))
+    ? Math.min(1, Math.max(0.62, (width - 76 - bezel * 2) / PHONE_W),
+      cards ? 1 : Math.max(0.56, (size.h - compactPadTop - compactPadBottom - bezel * 2) / PHONE_H))
     : cards ? 1 : Math.min(1, Math.max(0.7, (size.h - 20 - 24 - bezel * 2) / PHONE_H))
   // a shrunken page gets a thinner margin of paper, so it shrinks as little as it can
-  const padTop = compact ? 6 : scale < 1 ? 20 : 28
-  const padBottom = compact ? 20 : scale < 1 ? 24 : 40
+  const padTop = compact ? compactPadTop : scale < 1 ? 20 : 28
+  const padBottom = compact ? compactPadBottom : scale < 1 ? 24 : 40
   const radius = 34 * scale
 
   useLayoutEffect(() => {
